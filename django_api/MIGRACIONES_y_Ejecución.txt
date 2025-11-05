@@ -1,0 +1,42 @@
+python manage.py makemigrations items
+python manage.py migrate
+
+___
+USo de la Api 
+
+curl -X POST http://localhost:8000/api/register/ \
+  -H "Content-Type: application/json" \
+  -d '{"username": "testuser", "password": "testpass123", "email": "test@ejemplo.com"}'
+
+
+____
+
+obtengo el token
+
+curl -X POST http://localhost:8000/api/token/ \
+  -H "Content-Type: application/json" \
+  -d '{"username": "testuser", "password": "testpass123"}'
+
+_____
+
+
+creo el item
+
+curl -X POST http://localhost:8000/api/items/ \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <tu-token-jwt>" \
+  -d '{"name": "Netbook", "description": "Net gaming", "precio": 1500.00, "categoria": "ELECTRONICOS"}'
+
+_______
+
+
+listo item
+
+curl -X GET http://localhost:8000/api/items/ \
+  -H "Authorization: Bearer <tu-token-jwt>"
+
+_________
+
+ejecuto y accedo ->   docker-compose up --build
+
+ http://localhost:8000/api/
